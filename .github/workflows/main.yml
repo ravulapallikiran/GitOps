@@ -1,22 +1,75 @@
-name: test-inputs
-on: 
+
+name: application-deployment
+
+on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Select Environment
-        required: true
-        default: dev
+        description: "Select Environment"
         type: choice
+        required: true
         options:
           - dev
           - test
-          - uat
-      artifact_tag:
-        description: select git tag to deploy
+          - prod
+        default: dev
+
+      docker_tag:
+        description: "Enter Docker Image Tag"
+        type: string
         required: true
+        default: latest
+
+      api_url:
+        description: "Enter API URL"
+        type: string
+        required: true
+        default: https://dev-api.example.com
+
+      run_tests:
+        description: "Do you want to run tests?"
+        type: boolean
+        required: true
+        default: true
+
+      replica_count:
+        description: "Enter Replica Count"
+        type: number
+        required: true
+        default: 2
+
+      aws_region:
+        description: "Select AWS Region"
+        type: choice
+        required: true
+        options:
+          - ap-south-1
+          - ap-southeast-1
+          - us-east-1
+        default: ap-south-1
+
 jobs:
-  test-input:
+  deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - name: deploy the application
-        run: echo " deploying the ${{ inputs.artifact_tag}} app into ${{ inputs.environment}}"
+      - name: Display Deployment Inputs
+        run: |
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Docker Image Tag: ${{ inputs.docker_tag }}"
+          echo "API URL: ${{ inputs.api_url }}"
+          echo "Run Tests: ${{ inputs.run_tests }}"
+          echo "Replica Count: ${{ inputs.replica_count }}"
+          echo "AWS Region: ${{ inputs.aws_region }}"
+
+      - name: Run Tests
+        if: ${{ inputs.run_tests }}
+        run: echo "Running application tests..."
+
+      - name: Deploy Application
+        run: |
+          echo "Deploying application..."
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Image: myapp:${{ inputs.docker_tag }}"
+          echo "Replicas: ${{ inputs.replica_count }}"
+          echo "Region: ${{ inputs.aws_region }}"
