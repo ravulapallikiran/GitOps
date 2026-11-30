@@ -1,10 +1,19 @@
+
 name: test-inputs
-on: push
+
+on:
+  push:
+
 jobs:
   test-context:
     runs-on: ubuntu-latest
+
     steps:
-      - name: using context variables
+      - name: Using context variables
         run: |
-          echo "this workflow triggered by ${{ github.actor}}
-          echo "the repo name is ${{  github.repository}}
+          echo "This workflow triggered by ${{ github.actor }}"
+          echo "The repo name is ${{ github.repository }}"
+
+      - name: Print GitHub context
+        run: |
+          echo '${{ toJson(github) }}'
