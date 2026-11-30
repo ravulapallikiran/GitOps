@@ -1,20 +1,10 @@
-name: 
-on:
-  push:
+name: test-env
+on: push
+env:
+  APP_ENV: "dev"
 jobs:
-  build:
-          runs-on: ubuntu-latest
-          steps:
-          - run: echo "Building application"
-  test:
-        needs: build
-        runs-on: ubuntu-latest
-        steps:
-          - run: echo "Testing application"
-  deploy:
-    needs: test
+  test-env:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Deploying application"
-
-
+      - name: connecting to env
+        run: echo "app connecting to $APP_ENV"
