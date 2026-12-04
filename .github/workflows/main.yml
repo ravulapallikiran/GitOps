@@ -1,16 +1,8 @@
-name: reusable workflow
-on:
-   workflow_call: 
-     inputs:
-      name: 
-         description: enter name
-         required: true
-         type: string 
-jobs:
-  greetings:
-    runs-on: ubuntu-latest
+name: call-workflow
 
-    steps:
-      - name: test-greet
-        run: echo "Hi ${{ inputs.name }} welcome to greetings"       
-       
+on:
+  push:
+
+jobs:
+  call-test:
+    uses: ./.github/workflows/reusable.yml
