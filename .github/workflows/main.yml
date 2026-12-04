@@ -1,18 +1,9 @@
-
-name: test-if
-on: 
-  push:
-    branches:
-      - main
-      - kiran
+name: 
+on: push
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: run if kiran branch push
-        if: github.ref =='refs/heads/kiran'
-        run: echo "this is main"
-
-      - name: run this step
-        if: github.ref_name =='kiran'
-        run: echo "this is manual"
+      - name: run if or
+        if: github.actor == 'kiran' || github.actor  == 'ravulapallikiran'
+        run: echo "triggered"
