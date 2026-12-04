@@ -1,18 +1,16 @@
-
-name: test-if
-on: 
-  push:
-    branches:
-      - main
-      - kiran
+name: reusable workflow
+on:
+   workflow_call: 
+     inputs:
+      name: 
+         description: enter name
+         required: true
+         type: string 
 jobs:
-  test:
+  greetings:
     runs-on: ubuntu-latest
-    steps:
-      - name: run if main branch push
-        if: github.ref =='refs/heads/kiran'
-        run: echo "this is kiran"
 
-      - name: run this step
-        if: github.ref_name =='main'
-        run: echo "this is manual"
+    steps:
+      - name: test-greet
+        run: echo "Hi ${{ inputs.name }} welcome to greetings"       
+       
