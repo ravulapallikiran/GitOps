@@ -5,5 +5,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: run if or
-        if: github.actor == 'kiran' || github.actor  == 'kudipudivineel'
+        if: github.actor == 'kiran' || github.actor  == 'ravulapallikiran'
         run: echo "triggered"
